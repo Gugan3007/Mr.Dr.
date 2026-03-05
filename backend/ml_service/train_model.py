@@ -104,15 +104,14 @@ def train(X, y, le):
     print(f'   Train set: {X_train.shape[0]} samples')
     print(f'   Test set:  {X_test.shape[0]} samples')
 
-    # Random Forest — 200 trees, parallelized
+    # Random Forest — 300 trees, no depth limit for maximum accuracy
     model = RandomForestClassifier(
-        n_estimators=200,
-        max_depth=20,
-        min_samples_split=5,
-        min_samples_leaf=2,
+        n_estimators=300,
+        max_depth=None,       # let trees grow fully — dataset is clean
+        min_samples_split=2,  # default — fine for 4200 rows
+        min_samples_leaf=1,   # default — maximise precision
         random_state=42,
-        n_jobs=-1,  # use all CPU cores
-        class_weight='balanced',  # handle class imbalance
+        n_jobs=-1,             # use all CPU cores
     )
 
     model.fit(X_train, y_train)
